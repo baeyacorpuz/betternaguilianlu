@@ -66,3 +66,44 @@ The outline is derived from published boundary data. It is not an official map o
 > Municipal boundary: NAMRIA and PSA, via OCHA COD-AB (CC BY-IGO 3.0), using the faeldon/philippines-psgc-shapefiles release, https://data.humdata.org/dataset/cod-ab-phl; simplified by Better Naguilian volunteers.
 
 The logo is **not derived from the official municipal seal**. Do not use it as a substitute for the seal in official documents.
+
+## Community emblem (proposed)
+
+A proposed emblem for the rebrand, in the style of the other community-built LGU portals (BetterGov.PH, BetterLB). It is **not wired into the site yet**: the header, favicon and PWA icons above still use the v6 logo. The files live in [`logo/emblem/`](logo/emblem/).
+
+### Elements
+
+- **Philippine sun.** A disc with 8 primary rays, each a long ray flanked by two shorter ones, after the sun on the flag.
+- **Foothills.** Two layers of rolling hills, with the sun rising behind them.
+- **River.** It winds down from the horizon and widens towards the viewer.
+- **Truss bridge.** A red Warren-truss bridge across the river. It is generic, not a drawing of a specific Naguilian bridge.
+- **Ring (badge only).** "BETTER NAGUILIAN" on top and "LA UNION" below, with two gold stars between them. The lettering is Atkinson Hyperlegible Bold (SIL OFL), converted to outlines, so the files need no font.
+
+To keep it from being read as the municipal seal, it has no "Municipality of" text, no founding year, no motto banner and no shield. Next to the emblem, always set the descriptor "Community portal for the Municipality of Naguilian, La Union".
+
+### Colours
+
+| Part | Colour |
+| --- | --- |
+| Ring, foreground banks | `#0F492E` (the current primary) |
+| Front hills | `#2E7D4F` |
+| Back hills | `#7DB88F` |
+| Sun, stars, inner ring | `#F2C21B` |
+| River | `#3B82C4` |
+| Bridge | `#C62D2D` |
+| Sky (inside the badge, app icon) | `#F4F8F2` |
+
+### Files
+
+| File | Use |
+| --- | --- |
+| `logo/emblem/emblem-badge.svg` | Main emblem: scene in the lettered ring |
+| `logo/emblem/emblem-ringless.svg` | Scene only, on a curved base, for wide spaces and print |
+| `logo/emblem/app-icon.svg` | Full-bleed square with no text, for app icons. The OS rounds the corners. The sun, river and bridge sit inside the central 80% circle, so the same file works as a maskable PWA icon |
+| `logo/emblem/favicon.svg` | Small sizes (16–48px): sun, hill and river on green, no bridge |
+| `logo/emblem/png/app-icon-1024.png` | App store size |
+| `logo/emblem/png/pwa-512.png`, `pwa-maskable-512.png`, `pwa-192.png` | Replacements for the PWA manifest icons |
+| `logo/emblem/png/apple-touch-icon.png` | 180px iOS home-screen icon |
+| `logo/emblem/png/favicon-48.png`, `favicon-32.png`, `favicon-16.png` | Raster favicons |
+
+At 40–60px the bridge reads as a red bar rather than a lattice. Below 48px use `favicon.svg`.
