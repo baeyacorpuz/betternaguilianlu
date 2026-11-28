@@ -740,6 +740,12 @@ export const contactPage = {
  * page exists (`links.facebook` is still a placeholder). There is no LICENSE file, so
  * the bottom bar names no licence.
  */
+/** The name and short descriptor set beside the emblem in the header and footer lockups. */
+export const brand = {
+  name: "Better Naguilian",
+  descriptor: "Naguilian, La Union",
+}
+
 export const footer = {
   homeLabel: "Better Naguilian, home",
   tagline: "Community service portal",

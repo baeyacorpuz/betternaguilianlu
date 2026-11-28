@@ -2,6 +2,12 @@
 
 All notable changes to Better Naguilian are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The same changes, with dates and sources for data corrections, are published at `/updates`.
 
+## [Unreleased]
+
+### Changed
+
+- New community emblem in the header, footer and welcome dialog, with a matching favicon, apple-touch-icon and PWA icons. The v6 logo masters stay in `docs/design/logo/` for reference.
+
 ## [1.0.0] - 2026-11-17
 
 ### Added
