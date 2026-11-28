@@ -158,7 +158,7 @@ export function TopBar() {
 function SiteBrand({ className }: { className?: string }) {
   return (
     <Link to="/" aria-label="Better Naguilian, home" className={cn("flex shrink-0 items-center", className)}>
-      <Logo variant="full" className="h-9 text-primary" />
+      <Logo variant="full" collapse className="h-9 text-primary" />
     </Link>
   )
 }

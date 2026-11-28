@@ -44,7 +44,7 @@ To keep the emblem from being read as the municipal seal, it has no "Municipalit
 [`src/components/site/logo.tsx`](../../src/components/site/logo.tsx) exports `Logo`, which renders `public/emblem.svg` as an image:
 
 - `variant="mark"` (default) renders the emblem only (welcome dialog).
-- `variant="full"` renders the emblem with the name and short descriptor from `brand` in `src/data/site.ts` (header, footer). Set the text colour with a semantic text utility: `text-primary` on page surfaces, `text-brand-foreground` on brand surfaces.
+- `variant="full"` renders the emblem with the name and short descriptor from `brand` in `src/data/site.ts` (header, footer). In the header, `collapse` wraps the name onto two lines and hides the descriptor below `sm`, so the lockup fits beside the header controls on a 320px screen. Set the text colour with a semantic text utility: `text-primary` on page surfaces, `text-brand-foreground` on brand surfaces.
 - The logo is decorative (`aria-hidden`, `alt=""`). The link around it must carry the accessible name, for example "Better Naguilian, home".
 - Size with a height class (`h-9`). The emblem keeps its 172:138 ratio, so the width follows.
 

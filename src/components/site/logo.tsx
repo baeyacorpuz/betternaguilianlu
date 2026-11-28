@@ -16,11 +16,16 @@ const EMBLEM_SRC = "/emblem.svg"
 type LogoProps = {
   /** `full` is the emblem with the name and descriptor; `mark` is the emblem only. */
   variant?: "full" | "mark"
+  /**
+   * For tight rows like the header: below `sm` the name wraps onto two lines and the
+   * descriptor is hidden, so the lockup fits a 320px screen beside the header controls.
+   */
+  collapse?: boolean
   /** Size with a height class (`h-9`); the emblem keeps its 172:138 ratio and the text follows. */
   className?: string
 }
 
-export function Logo({ variant = "mark", className }: LogoProps) {
+export function Logo({ variant = "mark", collapse = false, className }: LogoProps) {
   if (variant === "mark") {
     return (
       <img
@@ -35,11 +40,18 @@ export function Logo({ variant = "mark", className }: LogoProps) {
   }
 
   return (
-    <span aria-hidden="true" className={cn("inline-flex items-center gap-2.5", className)}>
+    <span aria-hidden="true" className={cn("inline-flex items-center", collapse ? "gap-2 sm:gap-2.5" : "gap-2.5", className)}>
       <img src={EMBLEM_SRC} alt="" width={172} height={138} className="aspect-[172/138] h-full w-auto" />
       <span className="flex flex-col gap-1 leading-none">
-        <span className="text-lg font-extrabold tracking-tight whitespace-nowrap">{brand.name}</span>
-        <span className="text-xs font-medium whitespace-nowrap">{brand.descriptor}</span>
+        <span
+          className={cn(
+            "font-extrabold tracking-tight",
+            collapse ? "w-min text-base leading-[1.05] sm:w-auto sm:text-lg sm:leading-none sm:whitespace-nowrap" : "text-lg whitespace-nowrap",
+          )}
+        >
+          {brand.name}
+        </span>
+        <span className={cn("text-xs font-medium whitespace-nowrap", collapse && "hidden sm:block")}>{brand.descriptor}</span>
       </span>
     </span>
   )

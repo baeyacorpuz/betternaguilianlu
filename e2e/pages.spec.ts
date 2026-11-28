@@ -30,3 +30,13 @@ test('the service search opens from the keyboard and navigates', async ({ page, 
   await dialog.getByRole('option').first().click()
   await expect(page).toHaveURL(/\/services/)
 })
+
+test('the header fits a 320px screen with the menu button in view', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/')
+  const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
+  expect(scrollWidth).toBeLessThanOrEqual(320)
+  const menu = page.getByRole('button', { name: 'Open menu' })
+  await expect(menu).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole('link', { name: 'Better Naguilian, home' }).first()).toBeInViewport({ ratio: 1 })
+})
