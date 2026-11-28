@@ -6,7 +6,7 @@ This is the project's design guide. It describes the visual language the portal 
 - **Primitives:** [`src/components/ui/`](../../src/components/ui/) (shadcn/ui, `radix-mira` style, Radix underneath, Phosphor icons).
 - **Layout helpers:** [`src/components/site/section.tsx`](../../src/components/site/section.tsx): `Container`, `Section`, `SectionHeading`, `SourceLink`.
 - **Content:** [`src/data/site.ts`](../../src/data/site.ts). Components never hardcode copy or URLs.
-- **Logo:** [`logo.md`](logo.md). The one-colour `Logo` component, its colour rule and the boundary data credit.
+- **Logo:** [`logo.md`](logo.md). The community emblem, the `Logo` component, the favicon and app icons, and why the emblem is not a seal.
 - **Shared version:** the [civic-portal-design](https://github.com/baeyacorpuz/civic-portal-design) Claude Code plugin packages this system for other community-built LGU portals. This guide stays the contract for this repo; when a rule or token changes here and applies to every portal, update the plugin too.
 
 ## Principles
@@ -113,7 +113,7 @@ Sections alternate `tone="default"` and `tone="muted"` for rhythm. Use `tone="br
 | --- | --- | --- |
 | `rounded-sm` | 6px | Small inner elements, menu items |
 | `rounded-md` | 8px | **Controls**: buttons, inputs, toggles, inner action tiles |
-| `rounded-lg` | 10px | Icon tiles, logo, search field |
+| `rounded-lg` | 10px | Icon tiles, search field |
 | `rounded-xl` | 14px | **Cards** (and the card's stretched-link focus ring) |
 | `rounded-full` | pill | Chips, eyebrows, avatars, status dots |
 
@@ -182,7 +182,7 @@ Sizes are `sm` (32px), `default` (36px), `lg` (40px), `icon` (36px) and `icon-sm
 ### Navigation and shell
 
 - **Top bar:** an emergency strip (`bg-emergency`, `SirenIcon`) with tap-to-call 911, MDRRMO and police numbers (the pinned `hotlines` in `data/civic.ts`) and a link to `/emergency`, then a brand row with location and Manila time.
-- **Header:** sticky and translucent, with the `Logo` (36px icon + two-line wordmark), `NavigationMenu` at `xl`, and below that a `Sheet` menu.
+- **Header:** sticky and translucent, with the `Logo` (36px ringless emblem + name and descriptor), `NavigationMenu` at `xl`, and below that a `Sheet` menu.
 - Nav dropdown items are a `text-sm font-semibold` title over a `text-xs` muted, `line-clamp-2` description.
 - Language toggle: a `ToggleGroup` with `text-xs font-semibold` items. Unavailable locales are disabled, wrapped in a focusable span with a tooltip that explains why.
 - **Skip link** to `#main` is the first focusable element and must stay.
