@@ -6,7 +6,8 @@ All notable changes to Better Naguilian are recorded here. The format follows [K
 
 ### Changed
 
-- New community emblem in the header, footer and welcome dialog, with a matching favicon, apple-touch-icon and PWA icons. The v6 logo masters stay in `docs/design/logo/` for reference.
+- New community emblem badge in the header, footer and welcome dialog, with a matching favicon, apple-touch-icon and PWA icons. The v6 logo masters stay in `docs/design/logo/` for reference.
+- Square corners across the UI: `--radius` is now `0`, and pills, chips and avatars are square. Radio buttons stay round.
 
 ## [1.0.0] - 2026-11-17
 

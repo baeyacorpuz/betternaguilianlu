@@ -72,7 +72,7 @@ export function LegislativePage() {
               <li key={step.title}>
                 <Card className="h-full gap-3 py-5">
                   <CardHeader className="px-5">
-                    <span className="mb-1 flex size-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground tabular-nums">
+                    <span className="mb-1 flex size-8 items-center justify-center rounded-none bg-primary text-sm font-bold text-primary-foreground tabular-nums">
                       {i + 1}
                     </span>
                     <CardTitle className="text-sm">{step.title}</CardTitle>

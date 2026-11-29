@@ -34,6 +34,7 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --radius-xs: 0;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -47,9 +48,10 @@
   --animate-accordion-up: accordion-up 0.2s ease-out;
 }
 
-/* Naguilian green: deep forest primary on a warm off-white canvas. */
+/* Naguilian green: deep forest primary on a warm off-white canvas. Corners are square:
+   --radius is 0, so every rounded-{xs..4xl} role class renders square. */
 :root {
-  --radius: 0.625rem;
+  --radius: 0;
   --background: oklch(0.987 0.004 120);
   --foreground: oklch(0.2 0.02 160);
   --card: oklch(1 0 0);

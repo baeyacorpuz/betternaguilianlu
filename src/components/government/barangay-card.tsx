@@ -25,7 +25,7 @@ export function BarangayCard({ barangay }: { barangay: Barangay }) {
             <h2>{barangay.name}</h2>
           </CardTitle>
           {barangay.poblacion && (
-            <Badge variant="secondary" className="rounded-full text-[10px] font-semibold tracking-wider uppercase">
+            <Badge variant="secondary" className="rounded-none text-[10px] font-semibold tracking-wider uppercase">
               {copy.poblacion}
             </Badge>
           )}

@@ -14,8 +14,8 @@ The logo is the **community emblem**: the Philippine sun rising behind the footh
 
 | Version | Use | File |
 | --- | --- | --- |
-| Ringless emblem | **The site logo**: header, footer and welcome dialog (`public/emblem.svg`) | [`emblem-ringless.svg`](logo/emblem/emblem-ringless.svg) |
-| Badge | The emblem in its lettered ring, for print, social avatars and stickers | [`emblem-badge.svg`](logo/emblem/emblem-badge.svg) |
+| Ringless emblem | Wide spaces and print, where the ring would be too small or too busy | [`emblem-ringless.svg`](logo/emblem/emblem-ringless.svg) |
+| Badge | **The site logo**: header, footer and welcome dialog (`public/emblem-badge.svg`); also print, social avatars and stickers | [`emblem-badge.svg`](logo/emblem/emblem-badge.svg) |
 | App icon | Full-bleed square with no text. The OS rounds the corners; the sun, river and bridge sit inside the central 80% circle, so it also works as a maskable PWA icon | [`app-icon.svg`](logo/emblem/app-icon.svg) |
 | Favicon | Small sizes (16–48px): sun, hill and river on green, no bridge | [`favicon.svg`](logo/emblem/favicon.svg) |
 
@@ -41,12 +41,12 @@ To keep the emblem from being read as the municipal seal, it has no "Municipalit
 
 ## Component
 
-[`src/components/site/logo.tsx`](../../src/components/site/logo.tsx) exports `Logo`, which renders `public/emblem.svg` as an image:
+[`src/components/site/logo.tsx`](../../src/components/site/logo.tsx) exports `Logo`, which renders `public/emblem-badge.svg` as an image:
 
 - `variant="mark"` (default) renders the emblem only (welcome dialog).
 - `variant="full"` renders the emblem with the name and short descriptor from `brand` in `src/data/site.ts` (header, footer). In the header, `collapse` wraps the name onto two lines and hides the descriptor below `sm`, so the lockup fits beside the header controls on a 320px screen. Set the text colour with a semantic text utility: `text-primary` on page surfaces, `text-brand-foreground` on brand surfaces.
 - The logo is decorative (`aria-hidden`, `alt=""`). The link around it must carry the accessible name, for example "Better Naguilian, home".
-- Size with a height class (`h-9`). The emblem keeps its 172:138 ratio, so the width follows.
+- Size with a height class: `h-11` in the header, `h-14` in the footer, `h-12`/`sm:h-14` in the welcome dialog. The badge is square, so the width follows. Below about 40px the ring lettering can't be read, so use the favicon there instead.
 
 ## Favicon and app icons
 
@@ -59,8 +59,8 @@ To keep the emblem from being read as the municipal seal, it has no "Municipalit
 
 | File | Use |
 | --- | --- |
-| `docs/design/logo/emblem/emblem-ringless.svg` | Ringless master; copied to `public/emblem.svg` |
-| `docs/design/logo/emblem/emblem-badge.svg` | Badge master |
+| `docs/design/logo/emblem/emblem-ringless.svg` | Ringless master |
+| `docs/design/logo/emblem/emblem-badge.svg` | Badge master; copied to `public/emblem-badge.svg` |
 | `docs/design/logo/emblem/app-icon.svg` | App icon master |
 | `docs/design/logo/emblem/favicon.svg` | Favicon master; copied to `public/favicon.svg` |
 | `docs/design/logo/emblem/png/` | Exports: app store (1024), PWA (192, 512, maskable 512), apple-touch-icon (180), favicons (16, 32, 48) |

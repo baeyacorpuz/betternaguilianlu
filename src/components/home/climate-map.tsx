@@ -72,7 +72,7 @@ function ClimateCard() {
                       <div className={cn("w-full rounded-sm", BAR_TONE[m])} style={{ height: `${BAR_HEIGHT[m]}px` }} />
                       <span
                         className={cn(
-                          "flex h-5 w-full items-center justify-center rounded-full text-xs",
+                          "flex h-5 w-full items-center justify-center rounded-none text-xs",
                           isCurrent ? "bg-primary font-bold text-primary-foreground" : "font-medium text-muted-foreground"
                         )}
                       >

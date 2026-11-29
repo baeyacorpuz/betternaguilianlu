@@ -100,7 +100,7 @@ export function StepsCard({ steps }: { steps: Service["steps"] }) {
             {steps.map((step, i) => (
               <li key={i} className="flex gap-3">
                 <span
-                  className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground"
+                  className="flex size-7 shrink-0 items-center justify-center rounded-none bg-primary text-xs font-semibold text-primary-foreground"
                   aria-hidden
                 >
                   {i + 1}

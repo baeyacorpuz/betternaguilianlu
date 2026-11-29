@@ -37,7 +37,7 @@ export function ServiceDetailPage() {
           </Button>
           <div className="space-y-3">
             {category && (
-              <Badge asChild variant="secondary" className="gap-1 rounded-full px-2.5 text-[11px] font-semibold tracking-wider uppercase">
+              <Badge asChild variant="secondary" className="gap-1 rounded-none px-2.5 text-[11px] font-semibold tracking-wider uppercase">
                 <Link to="/services" search={{ category: category.id }} aria-label={`${serviceDetail.moreIn} ${category.name}`}>
                   <category.icon aria-hidden />
                   {category.name}
