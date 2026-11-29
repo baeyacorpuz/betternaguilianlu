@@ -31,7 +31,7 @@ export function ServicesPage() {
     <>
       <section className="bg-brand text-brand-foreground">
         <Container className="space-y-4 py-12 sm:py-16">
-          <Badge className="rounded-full border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-brand-foreground uppercase">
+          <Badge className="rounded-none border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-brand-foreground uppercase">
             Services
           </Badge>
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Municipal services</h1>
@@ -151,7 +151,7 @@ export function ServicesPage() {
                 <ul className="grid gap-x-8 gap-y-2 text-sm leading-relaxed text-pretty sm:grid-cols-2">
                   {pledge.items.map((item) => (
                     <li key={item} className="flex gap-2">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                      <span className="mt-2 size-1.5 shrink-0 rounded-none bg-primary" aria-hidden />
                       <span className="min-w-0 [overflow-wrap:anywhere]">{item}</span>
                     </li>
                   ))}

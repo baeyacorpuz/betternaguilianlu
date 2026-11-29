@@ -158,7 +158,7 @@ export function TopBar() {
 function SiteBrand({ className }: { className?: string }) {
   return (
     <Link to="/" aria-label="Better Naguilian, home" className={cn("flex shrink-0 items-center", className)}>
-      <Logo variant="full" className="h-9 text-primary" />
+      <Logo variant="full" collapse className="h-11 text-primary" />
     </Link>
   )
 }
@@ -247,7 +247,7 @@ export function SiteHeader() {
           >
             <MagnifyingGlassIcon />
             <span className="flex-1 text-left font-normal">Search services</span>
-            <kbd className="rounded border bg-muted px-1.5 font-mono text-[10px]">⌘K</kbd>
+            <kbd className="rounded-none border bg-muted px-1.5 font-mono text-[10px]">⌘K</kbd>
           </Button>
           <Button variant="ghost" size="icon-sm" className="md:hidden lg:inline-flex xl:hidden" onClick={() => search.open()} aria-label="Search services">
             <MagnifyingGlassIcon />

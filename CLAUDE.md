@@ -46,7 +46,7 @@ Run `pnpm lint && pnpm build && pnpm test:e2e` to verify a change. CI (`.github/
 `docs/design/design-system.md` is the design contract. Read it before changing UI. The key rules:
 
 - `src/index.css` is the source of truth for tokens (OKLCH semantic variables). Components use only semantic Tailwind utilities (`bg-primary`, `text-muted-foreground`, `bg-brand`, …), with no raw hex or oklch values. A new token needs a value in `:root` and in `.dark`, a mapping in `@theme inline`, and an update to the design doc in the same change.
-- Radius follows role: `rounded-xl` for cards, `rounded-md` for controls, `rounded-full` for chips and pills.
+- Corners are square: `--radius` is `0`. Keep the role classes (`rounded-xl` cards, `rounded-md` controls) so the token still controls them, and use `rounded-none` where a pill or circle used to be. Only radio buttons stay `rounded-full`.
 - Use the Button variants `inverse` and `inverse-outline` on brand surfaces. To change how a shadcn primitive looks, add a CVA variant or change tokens rather than overriding styles at the call site.
 - Icons come from Phosphor and are always imported with the `Icon` suffix (`ArrowRightIcon`). Use `ArrowRightIcon` for in-app navigation and `ArrowUpRightIcon` for external sources.
 - Factual content needs a `SourceLink`. Keep the skip link, visible focus rings and support for 320px width and dark mode.

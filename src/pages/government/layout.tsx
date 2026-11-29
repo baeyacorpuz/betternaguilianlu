@@ -17,7 +17,7 @@ export function GovernmentLayout() {
                   {/* Link sets aria-current="page" and data-status="active" on the current page */}
                   <Link
                     to={item.to}
-                    className="inline-flex items-center rounded-full border bg-background px-3.5 py-1.5 text-sm font-medium transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[status=active]:border-primary data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
+                    className="inline-flex items-center rounded-none border bg-background px-3.5 py-1.5 text-sm font-medium transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[status=active]:border-primary data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
                   >
                     {item.label}
                   </Link>

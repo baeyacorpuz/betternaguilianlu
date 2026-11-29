@@ -17,7 +17,7 @@ export function AboutPage() {
       <section className="bg-muted/60">
         <Container className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <div className="space-y-5">
-            <Badge variant="secondary" className="rounded-full px-2.5 text-[11px] font-semibold tracking-wider uppercase">
+            <Badge variant="secondary" className="rounded-none px-2.5 text-[11px] font-semibold tracking-wider uppercase">
               {intro.eyebrow}
             </Badge>
             <h1 className="text-3xl font-extrabold tracking-tight text-balance sm:text-5xl">{intro.title}</h1>

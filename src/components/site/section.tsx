@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 
 export function Container({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8", className)} {...props} />
+  return <div className={cn("mx-auto w-full container px-4 sm:px-6 lg:px-8", className)} {...props} />
 }
 
 export function Section({
@@ -51,7 +51,7 @@ export function SectionHeading({
           <Badge
             variant="secondary"
             className={cn(
-              "rounded-full px-2.5 text-[11px] font-semibold tracking-wider uppercase",
+              "rounded-none px-2.5 text-[11px] font-semibold tracking-wider uppercase",
               invert && "bg-white/10 text-brand-foreground"
             )}
           >
@@ -118,7 +118,7 @@ export function PageHero({
   return (
     <section className={cn("bg-muted/60", className)}>
       <Container className="space-y-5 py-12 sm:py-16">
-        <Badge variant="secondary" className="rounded-full px-2.5 text-[11px] font-semibold tracking-wider uppercase">
+        <Badge variant="secondary" className="rounded-none px-2.5 text-[11px] font-semibold tracking-wider uppercase">
           {eyebrow}
         </Badge>
         <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight text-balance sm:text-5xl">{title}</h1>

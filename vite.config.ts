@@ -33,7 +33,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: false,
-      includeAssets: ['naguilian-icon.svg'],
+      includeAssets: ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'emblem-badge.svg'],
       manifest: {
         name: 'Better Naguilian LU',
         short_name: 'Better Naguilian',

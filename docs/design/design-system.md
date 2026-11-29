@@ -6,7 +6,7 @@ This is the project's design guide. It describes the visual language the portal 
 - **Primitives:** [`src/components/ui/`](../../src/components/ui/) (shadcn/ui, `radix-mira` style, Radix underneath, Phosphor icons).
 - **Layout helpers:** [`src/components/site/section.tsx`](../../src/components/site/section.tsx): `Container`, `Section`, `SectionHeading`, `SourceLink`.
 - **Content:** [`src/data/site.ts`](../../src/data/site.ts). Components never hardcode copy or URLs.
-- **Logo:** [`logo.md`](logo.md). The one-colour `Logo` component, its colour rule and the boundary data credit.
+- **Logo:** [`logo.md`](logo.md). The community emblem, the `Logo` component, the favicon and app icons, and why the emblem is not a seal.
 - **Shared version:** the [civic-portal-design](https://github.com/baeyacorpuz/civic-portal-design) Claude Code plugin packages this system for other community-built LGU portals. This guide stays the contract for this repo; when a rule or token changes here and applies to every portal, update the plugin too.
 
 ## Principles
@@ -107,17 +107,17 @@ Sections alternate `tone="default"` and `tone="muted"` for rhythm. Use `tone="br
 
 ## Shape
 
-`--radius: 0.625rem` (10px) drives the scale:
+**Corners are square.** `--radius` is `0`, so every role class (`rounded-xs` to `rounded-4xl`) renders square. Keep using the role classes below, so the whole UI could be re-rounded from one token later:
 
-| Utility | Size | Role |
-| --- | --- | --- |
-| `rounded-sm` | 6px | Small inner elements, menu items |
-| `rounded-md` | 8px | **Controls**: buttons, inputs, toggles, inner action tiles |
-| `rounded-lg` | 10px | Icon tiles, logo, search field |
-| `rounded-xl` | 14px | **Cards** (and the card's stretched-link focus ring) |
-| `rounded-full` | pill | Chips, eyebrows, avatars, status dots |
+| Utility | Role |
+| --- | --- |
+| `rounded-sm` | Small inner elements, menu items |
+| `rounded-md` | **Controls**: buttons, inputs, toggles, inner action tiles |
+| `rounded-lg` | Icon tiles, search field |
+| `rounded-xl` | **Cards** (and the card's stretched-link focus ring) |
+| `rounded-none` | Chips, eyebrows, avatars, step numbers and status dots, which used to be pills |
 
-Match radius to role: cards use `xl`, controls use `md`, and only chips/circular controls use pills.
+Don't add `rounded-full` or fixed radii (`rounded-[4px]`). The one exception is the radio button, which stays round so it isn't mistaken for a checkbox. The emblem badge is round artwork, not UI.
 
 ## Elevation and motion
 
@@ -170,8 +170,8 @@ Sizes are `sm` (32px), `default` (36px), `lg` (40px), `icon` (36px) and `icon-sm
 ### Badge ([`ui/badge.tsx`](../../src/components/ui/badge.tsx))
 
 - Variants are `default`, `secondary`, `outline` and `destructive`. Badges default to the `md` radius.
-- **Eyebrow:** `secondary` + `rounded-full px-2.5 text-[11px] font-semibold uppercase tracking-wider`. On brand it uses `bg-white/10 text-brand-foreground`.
-- **Chip** (clickable): `asChild` around a `<button>`, `secondary` + `rounded-full px-3 py-1 cursor-pointer`.
+- **Eyebrow:** `secondary` + `rounded-none px-2.5 text-[11px] font-semibold uppercase tracking-wider`. On brand it uses `bg-white/10 text-brand-foreground`.
+- **Chip** (clickable): `asChild` around a `<button>`, `secondary` + `rounded-none px-3 py-1 cursor-pointer`.
 
 ### Section helpers ([`site/section.tsx`](../../src/components/site/section.tsx))
 
@@ -182,7 +182,7 @@ Sizes are `sm` (32px), `default` (36px), `lg` (40px), `icon` (36px) and `icon-sm
 ### Navigation and shell
 
 - **Top bar:** an emergency strip (`bg-emergency`, `SirenIcon`) with tap-to-call 911, MDRRMO and police numbers (the pinned `hotlines` in `data/civic.ts`) and a link to `/emergency`, then a brand row with location and Manila time.
-- **Header:** sticky and translucent, with the `Logo` (36px icon + two-line wordmark), `NavigationMenu` at `xl`, and below that a `Sheet` menu.
+- **Header:** sticky and translucent, with the `Logo` (36px ringless emblem + name and descriptor), `NavigationMenu` at `xl`, and below that a `Sheet` menu.
 - Nav dropdown items are a `text-sm font-semibold` title over a `text-xs` muted, `line-clamp-2` description.
 - Language toggle: a `ToggleGroup` with `text-xs font-semibold` items. Unavailable locales are disabled, wrapped in a focusable span with a tooltip that explains why.
 - **Skip link** to `#main` is the first focusable element and must stay.
@@ -221,7 +221,7 @@ Use Recharts with `--chart-1…5` in order (forest first). Charts need a text al
 - [ ] Use semantic color utilities only. Add no hex/oklch values in components.
 - [ ] If the change applies to every portal (a token role, a component rule, a civic pattern), update [civic-portal-design](https://github.com/baeyacorpuz/civic-portal-design) too.
 - [ ] Define a new token in `:root`, `.dark`, and `@theme inline`, and document it here in the same change.
-- [ ] Check radius and elevation by role: `rounded-xl` cards, `rounded-md` controls, pills for chips, and shadows only from the table above.
+- [ ] Check corners and elevation: square everywhere (role classes, no `rounded-full` except radio buttons), and shadows only from the table above.
 - [ ] Build new homepage blocks from `Section`/`Container`/`SectionHeading`, with a `SourceLink` for factual content.
 - [ ] Check light and dark mode, keyboard flow, 320px width, and long localized labels.
 - [ ] Run:
@@ -240,7 +240,7 @@ The earlier guide (removed during the shadcn rebuild) defined a separate `portal
 | Hex `--portal-*` palette (`#f7f6f1` canvas, `#164a2b` forest, `#4f8f62` ring…) aliased into shadcn tokens | OKLCH values directly on shadcn semantic tokens, plus `--brand`, `--brand-foreground`, `--brand-muted` | Same warm canvas / forest green / sage character |
 | Dark mode "out of scope" | Full `.dark` theme with toggle | Every new token needs a dark value |
 | 1180px content container | `max-w-7xl` (1280px) | Widened in `8290148` |
-| Radii 12px card / 8px control / pill | `rounded-xl` (14px) card / `rounded-md` (8px) control / pill | Same role-based rule |
+| Radii 12px card / 8px control / pill | Square corners (`--radius: 0`), role classes kept | Changed to square in the emblem rebrand |
 | Flat cards, no shadow | `shadow-xs` resting, lift on hover | Elevation still reserved for meaning |
 | Custom `text-portal-*` scale, 22px/500 section headings, 12px minimum | Tailwind scale; bold 3xl–4xl section titles; 11px eyebrows only | Bolder, more editorial hierarchy |
 | Opt-in `appearance="portal"` on Button/Input | Variants built into the primitives (`inverse`, `inverse-outline`) | No legacy styles left to protect |

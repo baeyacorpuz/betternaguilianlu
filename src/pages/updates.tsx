@@ -56,7 +56,7 @@ export function UpdatesPage() {
                       <time dateTime={entry.date} className="font-medium">
                         {formatIsoDate(entry.date)}
                       </time>
-                      <Badge variant={kindVariant[entry.kind]} className="rounded-full px-2.5 text-[11px] font-semibold tracking-wider uppercase">
+                      <Badge variant={kindVariant[entry.kind]} className="rounded-none px-2.5 text-[11px] font-semibold tracking-wider uppercase">
                         {updateKindLabels[entry.kind]}
                       </Badge>
                       <span>{entry.area}</span>

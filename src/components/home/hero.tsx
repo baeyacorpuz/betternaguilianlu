@@ -28,7 +28,7 @@ export function Hero() {
 
       <Container className="relative grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div className="space-y-6">
-          <Badge className="rounded-full border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-brand-foreground uppercase">
+          <Badge className="rounded-none border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-brand-foreground uppercase">
             Start with what you need
           </Badge>
           <h1 className="text-4xl font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
@@ -77,7 +77,7 @@ export function Hero() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-medium text-muted-foreground">Popular:</span>
               {popularSearches.map((p) => (
-                <Badge key={p.label} asChild variant="secondary" className="cursor-pointer rounded-full px-3 py-1">
+                <Badge key={p.label} asChild variant="secondary" className="cursor-pointer rounded-none px-3 py-1">
                   <button type="button" onClick={() => search.open(p.query)}>
                     {p.label}
                   </button>

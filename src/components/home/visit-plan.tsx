@@ -26,7 +26,7 @@ export function VisitPlan() {
       <Container>
         <Card className="overflow-hidden p-0 md:grid md:grid-cols-[1.3fr_1fr]">
           <div className="space-y-5 p-6 sm:p-10">
-            <Badge variant="secondary" className="rounded-full px-2.5 text-[11px] font-semibold tracking-wider uppercase">
+            <Badge variant="secondary" className="rounded-none px-2.5 text-[11px] font-semibold tracking-wider uppercase">
               Plan your visit
             </Badge>
             <h2 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
@@ -55,7 +55,7 @@ export function VisitPlan() {
             <ol className="space-y-5">
               {steps.map((step, i) => (
                 <li key={step.title} className="flex gap-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-card text-primary shadow-xs">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-none border bg-card text-primary shadow-xs">
                     <step.icon className="size-5" />
                   </span>
                   <div className="space-y-1">

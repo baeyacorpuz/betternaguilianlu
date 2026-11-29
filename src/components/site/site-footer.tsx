@@ -36,7 +36,7 @@ export function SiteFooter() {
             to="/"
             className="inline-block rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-brand-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-brand"
           >
-            <Logo variant="full" className="block h-12 text-brand-foreground" />
+            <Logo variant="full" className="h-14 text-brand-foreground" />
             <span className="sr-only">{footer.homeLabel}</span>
           </Link>
           <p className="mt-2 text-sm font-medium text-brand-foreground/70">{footer.tagline}</p>
@@ -44,7 +44,7 @@ export function SiteFooter() {
             {footer.description}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Button asChild variant="inverse" size="lg" className="rounded-full px-5">
+            <Button asChild variant="inverse" size="lg" className="rounded-none px-5">
               <a href={footer.contribute.href} target="_blank" rel="noreferrer">
                 <GithubLogoIcon aria-hidden="true" />
                 {footer.contribute.label}

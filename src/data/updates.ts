@@ -39,6 +39,14 @@ export const updatesPage = {
 
 export const updates: UpdateEntry[] = [
   {
+    date: "2026-11-30",
+    kind: "feature",
+    area: "Site",
+    title: "New community emblem and square corners",
+    details:
+      "The logo is now an emblem of the Philippine sun rising over Naguilian's foothills, river and bridge, in a ring reading Better Naguilian, La Union. The browser tab icon and the installed app icon use it too. It is a community emblem, not the municipal seal. Cards, buttons and tags now have square corners.",
+  },
+  {
     date: "2026-11-18",
     kind: "feature",
     area: "Site",

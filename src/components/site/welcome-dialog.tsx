@@ -34,7 +34,7 @@ export function WelcomeDialog() {
         }}
         className="max-h-[calc(100dvh-2rem)] gap-6 overflow-y-auto rounded-xl outline-none p-6 sm:max-w-xl sm:p-8">
         <DialogHeader className="items-start gap-4 pr-6 text-left sm:flex-row">
-          <Logo variant="mark" className="h-10 shrink-0 text-primary sm:h-12" />
+          <Logo variant="mark" className="h-12 shrink-0 text-primary sm:h-14" />
           <div className="flex flex-col gap-1.5">
             <DialogTitle className="text-xl leading-tight font-bold tracking-tight sm:text-2xl">
               {welcome.title}
@@ -54,7 +54,7 @@ export function WelcomeDialog() {
           <section className="flex flex-col gap-1.5">
             <h3 className="flex flex-wrap items-center gap-2 text-base font-semibold">
               {welcome.beta.title}
-              <Badge className="rounded-full px-2 text-[11px] font-semibold tracking-wider uppercase">
+              <Badge className="rounded-none px-2 text-[11px] font-semibold tracking-wider uppercase">
                 {welcome.beta.badge}
               </Badge>
             </h3>
